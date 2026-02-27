@@ -52,3 +52,37 @@ index.html
 <script src="app.js"></script>
 </body>
 </html>
+style.css
+body {
+    font-family: Arial;
+    max-width: 700px;
+    margin: 40px auto;
+    background: #f4f6f8;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 8px;
+}
+
+table {
+    width: 100%;
+    margin-top: 10px;
+    border-collapse: collapse;
+}
+
+th, td {
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+}
+
+.income { color: green; }
+.expense { color: red; }
