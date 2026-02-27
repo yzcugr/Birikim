@@ -86,3 +86,51 @@ th, td {
 
 .income { color: green; }
 .expense { color: red; }
+app.js
+const form = document.getElementById("form");
+const list = document.getElementById("list");
+const balanceEl = document.getElementById("balance");
+
+let transactions = [];
+
+form.addEventListener("submit", e => {
+    e.preventDefault();
+
+    const t = {
+        type: type.value,
+        amount: Number(amount.value),
+        category: category.value,
+        date: date.value,
+        note: note.value
+    };
+
+    transactions.push(t);
+    render();
+    form.reset();
+});
+
+function render() {
+    list.innerHTML = "";
+    let balance = 0;
+
+    transactions.forEach(t => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td class="${t.type}">
+                ${t.type === "income" ? "Gelir" : "Gider"}
+            </td>
+            <td>${t.amount} ₺</td>
+            <td>${t.category}</td>
+            <td>${t.date}</td>
+            <td>${t.note}</td>
+        `;
+
+        list.appendChild(row);
+
+        if (t.type === "income") balance += t.amount;
+        else balance -= t.amount;
+    });
+
+    balanceEl.textContent = balance;
+}
